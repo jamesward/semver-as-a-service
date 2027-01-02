@@ -20,6 +20,7 @@ None. Look up versions with `npm view <package> version` and `npm outdated`.
 
 - Heroku app `semver-as-a-service` (Node.js buildpack, no add-ons), custom domain `semver.webjars.org`.
 - GitHub auto-deploy: **every push to `main` deploys to production.** After a merge, check `curl -fsS 'https://semver.webjars.org/validRange?range=1'` (expect `>=1.0.0 <2.0.0-0`); if it fails, label the PR `needs-human` and report it.
+- A failure is one JSON line on stdout (`logFailure`), with the `level` that heroku-ops counts: `ERROR` for a defect in a request, `FATAL` when the server stops.
 - WebJars depends on this service: don't change the endpoints' paths, parameters or responses without a human decision (label `needs-human`).
 
 ## Maintenance routine
